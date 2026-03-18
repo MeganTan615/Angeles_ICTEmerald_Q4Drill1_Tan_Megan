@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q4 Drill 1</title>
+<style>
+     body{
+        display: flex;
+        justify-content: center;
+        align-items: center ; 
+        height: 100vh ;
+        font-family: Arial ;
+        background-color:  #f7f3f3;
+        
+        position: absolute ;
+        top: 39%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+     }
+
+    button{
+        background-color: rgb(28, 28, 113);
+        height: 2rem;
+        width: 11rem;
+        color: white;
+        border-radius: 15px;
+        border: none;
+        font-size: 15px;
+            
+    }
+
+    .box{
+        background-color: #4e5c86;
+        padding: 30px;
+        width: 400px;
+        border: 5px solid #2b3160;
+        border-radius: 15px; 
+        color: #f8f8f8;
+       
+    }
+
+    input{
+        width: 100%;
+        padding: 7px;
+        border-radius: 10px;
+        border: none;
+        font-size: 15px;
+
+     } 
+</style>
+</head>
+
+<body>
+<div class="box">
+            <h1 style="text-align: center;">Electricity Consumption Classifier</h1>
+            <p>This categorizes your monthly electricity usage patterns into distinct consumer types.</p>
+
+            <input type="number" id="kwhInput" placeholder="Enter this month's kWh"> 
+            <button onclick="classify()">Classify</button>
+
+    <script>
+            function classify() {
+                let kwh = document.getElementById("kwhInput").value;
+                
+                if (kwh < 0) {
+                    alert("ERROR: Input a NON_NEGATIVE number")
+                } else if (kwh >= 0 && kwh <= 100) {
+                    alert("LIFELINE CONSUMER: Discounted Electricity Rates");
+                } else if (kwh >= 101 && kwh <= 200) {
+                    alert("LOW CONSUMPTION: Normal Residential Rate");
+                } else if (kwh >= 201 && kwh <= 300) {
+                    alert("AVERAGE CONSUMPTION: Typical Electricity Usage");
+                } else if (kwh >= 301 && kwh <=500) {
+                    alert("HIGH CONSUMPTION: Higher Electricity Usage");
+                } else {
+                    alert("VERY HIGH CONSUMPTION: Heavy Electricity Users")
+                }
+            }
+    </script>
+</div>
+
+</body>
+</html>
